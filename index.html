@@ -179,7 +179,10 @@
         </div>
         <div class="flex flex-wrap gap-2">
           <button onclick="launchApp()" class="bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2 rounded-lg text-sm font-semibold shadow-sm transition-all flex items-center gap-2">
-            <i class="fa-solid fa-circle-play"></i> เริ่มกิจกรรมนำร่อง
+            <i class="fa-solid fa-file-pdf"></i> เปิดแผนฉบับจริง
+          </button>
+          <button onclick="openMyFuture()" class="bg-amber-600 hover:bg-amber-500 text-white px-4 py-2 rounded-lg text-sm font-semibold shadow-sm transition-all flex items-center gap-2">
+            <i class="fa-solid fa-compass"></i> My Future
           </button>
           <button onclick="window.print()" class="bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2 rounded-lg text-sm font-semibold shadow-sm transition-all flex items-center gap-2">
             <i class="fa-solid fa-print"></i> พิมพ์ / บันทึก PDF
@@ -334,7 +337,7 @@
                   <td class="p-3 font-medium">1. ทักษะการตั้งเป้าหมายชีวิตและการรู้จักตนเอง</td>
                   <td class="p-3">ตรวจผลงานกลุ่มและการวิเคราะห์ใบงานกิจกรรม</td>
                   <td class="p-3">แบบประเมินผลงานกิจกรรมสะท้อนคิด</td>
-                  <td class="p-3 text-emerald-600 font-semibold">ระดับดีขึ้นไป (> 70%)</td>
+                  <td class="p-3 text-emerald-600 font-semibold">ระดับดีขึ้นไป (&gt; 70%)</td>
                 </tr>
                 <tr>
                   <td class="p-3 font-medium">2. ทักษะการสื่อสารและทำงานร่วมกันเป็นทีม</td>
@@ -346,7 +349,7 @@
                   <td class="p-3 font-medium">3. คุณลักษณะอันพึงประสงค์ (ความมุ่งมั่น)</td>
                   <td class="p-3">ประเมินความตั้งใจในการสะท้อนคิดท้ายคาบ</td>
                   <td class="p-3">แบบประเมินพฤติกรรมการมีส่วนร่วม</td>
-                  <td class="p-3 text-emerald-600 font-semibold">ระดับผ่านเกณฑ์ (>= 2 คะแนน)</td>
+                  <td class="p-3 text-emerald-600 font-semibold">ระดับผ่านเกณฑ์ (&gt;= 2 คะแนน)</td>
                 </tr>
               </tbody>
             </table>
@@ -492,7 +495,9 @@
       topic: "การค้นพบเป้าหมายชีวิตและการวางแผนอนาคต",
       durationDefault: 50, // นาทีตั้งต้น
       enableOnlineSubmission: false, // ป้องกันการส่งข้อมูลออโต้เพื่อรักษาความปลอดภัย PDPA ตามมาตรฐาน
-      iocDefault: 0.92
+      iocDefault: 0.92,
+      realPlanUrl: "https://www.kmps.ac.th/download/guidance/GuidancePlanM3.pdf",
+      studentSelfDiscoveryUrl: "https://watcharaponsrirat-code.github.io/Myplanphy1/"
     };
 
     // ลำดับขั้นตอนกิจกรรมแนะแนวเชิงพัฒนาการสำหรับเด็ก ม.3 หัวข้อเป้าหมายชีวิตและการทำงานร่วมกันเป็นทีม
@@ -633,21 +638,41 @@
     }
 
     /**
-     * นำเข้าบทเรียนหรือเริ่มระบบสาธิตกิจกรรมจริง
+     * นำเข้าบทเรียนหรือเปิดแผนแนะแนวฉบับจริง
      */
     function launchApp() {
       Swal.fire({
-        title: 'ต้องการเริ่มการจำลองกิจกรรมและแอปสอนหลัก?',
-        html: `คุณครู <strong>นายวัชรพล ศรีราช</strong> สามารถเปิดสไลด์กิจกรรมหรือพิมพ์ใบงานกลุ่มสำหรับนักเรียนชั้น <strong>ม.3</strong> ของทางโรงเรียน <strong>ห้องสอนศึกษาในพระอุปถัมภ์ฯ</strong> เพื่ออำนวยความสะดวกในการจัดเรียนการสอน`,
+        title: 'ระบบแผนกิจกรรมแนะแนว',
+        html: `คุณกำลังเปิดแผนแนะแนววิชาการฉบับเต็ม เรื่อง <strong>การค้นพบเป้าหมายชีวิตและการวางแผนอนาคต</strong> ของ คุณครูวัชรพล ศรีราช รูปแบบไฟล์เอกสาร PDF ประจำสถานศึกษา`,
         icon: 'info',
         showCancelButton: true,
-        confirmButtonText: 'พิมพ์ใบงานนำร่องทันที',
+        confirmButtonText: 'เปิดดูเอกสาร PDF',
         cancelButtonText: 'ยกเลิก',
-        confirmButtonColor: '#4f46e5',
+        confirmButtonColor: '#10B981',
         cancelButtonColor: '#64748b'
       }).then((result) => {
         if (result.isConfirmed) {
-          window.print();
+          window.open(PLAN_CONFIG.realPlanUrl, '_blank');
+        }
+      });
+    }
+
+    /**
+     * เปิดลิงก์ระบบสแกนสำรวจตัวตนนักเรียน (My Future)
+     */
+    function openMyFuture() {
+      Swal.fire({
+        title: 'เปิดระบบสำรวจตัวตนนักเรียน',
+        html: 'ระบบกำลังนำคุณเข้าสู่แอปพลิเคชัน <strong>HONGSON MyFuture (RIASEC MyFuture)</strong> เพื่อให้นักเรียนทำแบบสำรวจบุคลิกภาพ อาชีพ และการศึกษาต่อในพื้นที่',
+        icon: 'info',
+        showCancelButton: true,
+        confirmButtonText: 'เข้าสู่ระบบสำรวจ',
+        cancelButtonText: 'ยกเลิก',
+        confirmButtonColor: '#f59e0b',
+        cancelButtonColor: '#64748b'
+      }).then((result) => {
+        if (result.isConfirmed) {
+          window.open(PLAN_CONFIG.studentSelfDiscoveryUrl, '_blank');
         }
       });
     }
@@ -806,24 +831,26 @@
         assertTest("2. ตรวจสอบโรงเรียนผู้ใช้แผนหลัก", PLAN_CONFIG.schoolName === "ห้องสอนศึกษาในพระอุปถัมภ์ฯ");
         assertTest("3. ตรวจสอบระดับชั้นการสอนของเยาวชนแนะแนว", PLAN_CONFIG.gradeLevel === "มัธยมศึกษาปีที่ 3");
         assertTest("4. ตรวจสอบหัวข้อหลักตรงกับการค้นพบเป้าหมายชีวิตและการวางแผนอนาคต", PLAN_CONFIG.topic === "การค้นพบเป้าหมายชีวิตและการวางแผนอนาคต");
+        assertTest("5. ลิงก์แผนการจัดกิจกรรมฉบับจริงถูกต้องพร้อมดาวน์โหลด", PLAN_CONFIG.realPlanUrl === "https://www.kmps.ac.th/download/guidance/GuidancePlanM3.pdf");
+        assertTest("6. ลิงก์แอปพลิเคชันค้นหาตนเองถูกต้องสำหรับการเชื่อมโยง", PLAN_CONFIG.studentSelfDiscoveryUrl === "https://watcharaponsrirat-code.github.io/Myplanphy1/");
         
         // Test 2: ตัวเลขทางคณิตศาสตร์และอาร์เรย์กิจกรรม
-        assertTest("5. โครงสร้างแผนงานแนะแนวประกอบด้วย 4 ส่วนสำคัญ", ACTIVITY_PHASES.length === 4);
+        assertTest("7. โครงสร้างแผนงานแนะแนวประกอบด้วย 4 ส่วนสำคัญ", ACTIVITY_PHASES.length === 4);
         
         const sumRatio = ACTIVITY_PHASES.reduce((acc, curr) => acc + curr.ratio, 0);
-        assertTest("6. ตรวจสอบผลรวมร้อยละสัดส่วนเวลาเชิงคณิตศาสตร์ (สัดส่วนรวม = 1.0)", Math.abs(sumRatio - 1.0) < 0.0001);
+        assertTest("8. ตรวจสอบผลรวมร้อยละสัดส่วนเวลาเชิงคณิตศาสตร์ (สัดส่วนรวม = 1.0)", Math.abs(sumRatio - 1.0) < 0.0001);
 
         // Test 3: ตรวจสอบโครงสร้างคำศัพท์หลักจิตวิทยาและการแนะแนว
         const textPayload = document.body.innerText;
-        assertTest("7. ปรากฏคำสำคัญ 'แนะแนว' เป็นแกนหลักในหน้าแผนงาน", textPayload.includes("แนะแนว"));
-        assertTest("8. ปรากฏคำสำคัญ 'เป้าหมายชีวิต' เพื่อรักษาจิตวิทยาเชิงบวกและการเข้าใจตนเอง", textPayload.includes("เป้าหมายชีวิต"));
-        assertTest("9. ปรากฏคำสำคัญ 'ทำงานเป็นทีม' สอดคล้องกับคุณลักษณะทักษะในศตวรรษที่ 21", textPayload.includes("ทำงานเป็นทีม"));
+        assertTest("9. ปรากฏคำสำคัญ 'แนะแนว' เป็นแกนหลักในหน้าแผนงาน", textPayload.includes("แนะแนว"));
+        assertTest("10. ปรากฏคำสำคัญ 'เป้าหมายชีวิต' เพื่อรักษาจิตวิทยาเชิงบวกและการเข้าใจตนเอง", textPayload.includes("เป้าหมายชีวิต"));
+        assertTest("11. ปรากฏคำสำคัญ 'ทำงานเป็นทีม' สอดคล้องกับคุณลักษณะทักษะในศตวรรษที่ 21", textPayload.includes("ทำงานเป็นทีม"));
         
         // Test 4: ความพร้อมใช้งานด้าน Element IDs
-        assertTest("10. ตรวจสอบมีแท็บและปุ่ม 'สรุปผลหลังสอน'", document.getElementById("ref-count") !== null && document.getElementById("ref-passed") !== null);
-        assertTest("11. มีกล่องเลือกเวลาสำหรับคาบกิจกรรม (50 นาที)", document.getElementById("btn-t-50") !== null);
-        assertTest("12. มีกล่องเลือกเวลาสำหรับคาบกิจกรรม (60 นาที)", document.getElementById("btn-t-60") !== null);
-        assertTest("13. มีกล่องเลือกเวลาสำหรับคาบกิจกรรม (100 นาที)", document.getElementById("btn-t-100") !== null);
+        assertTest("12. ตรวจสอบมีแท็บและปุ่ม 'สรุปผลหลังสอน'", document.getElementById("ref-count") !== null && document.getElementById("ref-passed") !== null);
+        assertTest("13. มีกล่องเลือกเวลาสำหรับคาบกิจกรรม (50 นาที)", document.getElementById("btn-t-50") !== null);
+        assertTest("14. มีกล่องเลือกเวลาสำหรับคาบกิจกรรม (60 นาที)", document.getElementById("btn-t-60") !== null);
+        assertTest("15. มีกล่องเลือกเวลาสำหรับคาบกิจกรรม (100 นาที)", document.getElementById("btn-t-100") !== null);
 
         // สรุปยอดรวม Unit Test
         writeConsole(`[SYSTEM] ผลสรุปการรันสแกน: ผ่านเกณฑ์ (${passes}/${passes + fails} ข้อ) - ความเสียหายโครงสร้างเป็นศูนย์.`);
